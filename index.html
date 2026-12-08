@@ -34,8 +34,8 @@ if(!q){
   if(item.image){el('photo').src=item.image;el('photo').hidden=false}
   if(item.map){el('map').href=item.map;el('map').textContent=tr('عرض الموقع','بینینی شوێن','View map');el('map').hidden=false}
   if(item.phone){
-   const number=String(item.phone).replace(/\\D/g,'').replace(/^00/,'').replace(/^0(?=7)/,'964');
-   const message=[tr('السلام عليكم، شاهدت هذا الإعلان على EV IRAQ وأرغب بمعرفة تفاصيل أكثر:','سڵاو، ئەم ڕیکلامەم لە EV IRAQ بینی و دەمەوێت زانیاری زیاتر بزانم:','Hello, I saw this listing on EV IRAQ and would like more details:'),item.title,item.info,location.href].filter(Boolean).join('\\n');
+   const number=String(item.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=7)/,'964');
+   const message=[tr('السلام عليكم، شاهدت هذا الإعلان على EV IRAQ وأرغب بمعرفة تفاصيل أكثر:','سڵاو، ئەم ڕیکلامەم لە EV IRAQ بینی و دەمەوێت زانیاری زیاتر بزانم:','Hello, I saw this listing on EV IRAQ and would like more details:'),item.title,item.info,location.href].filter(Boolean).join('\n');
    el('contact').href='https://wa.me/'+number+'?text='+encodeURIComponent(message);
    el('contact').textContent=tr('مراسلة البائع عبر واتساب','نامە ناردن بۆ فرۆشیار لە واتسئاپ','Message seller on WhatsApp');
    el('contact').hidden=false;
