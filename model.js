@@ -34,12 +34,13 @@ function summary(row, lang='ar') {
   add(tr('الخدمات','خزمەتگوزارییەکان','Services'),d.services);
   add(tr('التفاصيل','وردەکاری','Details'),d.description || d.notes || d.details);
   const phone=d.sellerWhatsApp || d.seller_whatsapp || d.whatsapp || d.phone || row.seller_whatsapp || row.whatsapp || row.phone || '';
-  return {title, info:values.join('\n'), map: mapUrl(d.location || d.map), phone};
+  const image=d.image || d.image_url || row.image || row.image_url || row.image_url1 || '';
+  return {title, info:values.join('\n'), map: mapUrl(d.location || d.map), phone, image};
 }
 async function lookup(query) {
   const q = new URLSearchParams(query);
   const kind = q.get('kind');
-  if ((kind === 'workshop' || kind === 'snapshot')) return {title:q.get('title'), info:q.get('info'), map:mapUrl(q.get('map')), phone:q.get('phone')};
+  if ((kind === 'workshop' || kind === 'snapshot')) return {title:q.get('title'), info:q.get('info'), map:mapUrl(q.get('map')), phone:q.get('phone'), image:q.get('image')};
   const tables = {ad:'car_ads', station:'stations', vip:'vip_ads'};
   const id = q.get('id') || '';
   if (!Object.prototype.hasOwnProperty.call(tables,kind) || !/^[a-zA-Z0-9-]{1,80}$/.test(id)) throw Error('Invalid listing');
