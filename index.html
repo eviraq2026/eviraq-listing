@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV IRAQ</title><style>body{max-width:36rem;margin:2rem auto;padding:1rem;font:18px/1.6 system-ui;color:#12372a}img{width:100%;border-radius:12px}a{display:block;margin:1rem 0;color:#00683d}p{white-space:pre-line}</style>
+<main><strong>EV IRAQ</strong><h1 id="title"></h1><img id="photo" hidden alt=""><p id="info"></p><a id="map" hidden></a><a id="contact" hidden></a><a id="app"></a><a id="store"></a></main>
+<script src="./model.js"></script><script>
+const q=location.hash.slice(1), lang=new URLSearchParams(q).get('lang');
+const tr=(ar,ku,en)=>lang==='ku'?ku:lang==='en'?en:ar;
+document.documentElement.lang=lang==='ku'?'ckb':lang==='en'?'en':'ar';
+document.documentElement.dir=lang==='en'?'ltr':'rtl';
+const el=id=>document.getElementById(id);
+el('app').textContent=tr('فتح الإعلان في التطبيق','کردنەوەی ڕیکلام لە ئەپ','Open listing in app');
+el('app').href='eviraq://listing?'+q;
+el('store').textContent=tr('تنزيل من Google Play','داگرتن لە Google Play','Get it on Google Play');
+el('store').href=listingModel.play;
+listingModel.lookup(q).then(item=>{
+ el('title').textContent=item.title;el('info').textContent=item.info;
+ if(item.image){el('photo').src=item.image;el('photo').hidden=false}
+ if(item.map){el('map').href=item.map;el('map').textContent=tr('عرض الموقع','بینینی شوێن','View map');el('map').hidden=false}
+ if(item.phone){
+  const number=String(item.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0(?=7)/,'964');
+  const message=[tr('السلام عليكم، شاهدت هذا الإعلان على EV IRAQ وأرغب بمعرفة تفاصيل أكثر:','سڵاو، ئەم ڕیکلامەم لە EV IRAQ بینی و دەمەوێت زانیاری زیاتر بزانم:','Hello, I saw this listing on EV IRAQ and would like more details:'),item.title,item.info,location.href].filter(Boolean).join('\n');
+  el('contact').href='https://wa.me/'+number+'?text='+encodeURIComponent(message);
+  el('contact').textContent=tr('مراسلة البائع عبر واتساب','نامە ناردن بۆ فرۆشیار لە واتسئاپ','Message seller on WhatsApp');
+  el('contact').hidden=false;
+ }
+}).catch(()=>{el('title').textContent=tr('تعذر عرض الإعلان','ڕیکلامەکە بەردەست نییە','Listing unavailable')});
+</script></html>
