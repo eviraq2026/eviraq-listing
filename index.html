@@ -28,7 +28,9 @@ if(!q){
 }else{
  el('app').hidden=false;
  el('app').textContent=tr('فتح الإعلان في التطبيق','کردنەوەی ڕیکلام لە ئەپ','Open listing in app');
- el('app').href='eviraq://listing?'+q;
+ const appUrl='eviraq://listing?'+q;
+ const androidIntent='intent://listing?'+q+'#Intent;scheme=eviraq;package=com.ev.iraq.app;S.browser_fallback_url='+encodeURIComponent(listingModel.play)+';end';
+ el('app').href=/Android/i.test(navigator.userAgent)?androidIntent:appUrl;
  listingModel.lookup(q).then(item=>{
   el('title').textContent=item.title;el('info').textContent=item.info;
   if(item.image){el('photo').src=item.image;el('photo').hidden=false}
